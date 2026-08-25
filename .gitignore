@@ -1,0 +1,27 @@
+# Node & Package Manager Dependencies
+node_modules/
+.pnpm-store/
+
+# Local Environment Secrets (Cloudflare & App)
+.env
+.env.local
+.env.production
+.dev.vars
+
+# Cloudflare Workers dev cache
+.wrangler/
+
+# Build Outputs
+dist/
+build/
+.output/
+
+# Logs
+*.log
+pnpm-debug.log*
+
+# OS & Editor Files
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/settings.json
