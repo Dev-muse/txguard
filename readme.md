@@ -25,7 +25,7 @@
 
 | Layer | Technology |
 |-------|-----------|
-| **Frontend** | React 19, Vite, TanStack Query (v5), Tailwind CSS, Lucide Icons |
+| **Frontend** | React 19, Vite, TanStack Query (v5), Tailwind CSS |
 | **Backend** | Hono, Cloudflare Workers runtime |
 | **Database & ORM** | Neon PostgreSQL, Drizzle ORM, Drizzle Kit |
 | **Validation** | Zod, @hono/zod-validator |
@@ -82,24 +82,28 @@ DATABASE_URL=postgres://user:password@ep-your-endpoint.neon.tech/neondb?sslmode=
 
 ## 💻 Development Workflow
 
-Run the API and Frontend concurrently using workspace commands from the root directory:
+Start the frontend dashboard from the workspace root:
 
 ```bash
-# Start the Backend API (Cloudflare Worker)
-pnpm dev:api
-# Server running at http://localhost:8787
-
-# Start the Frontend Dashboard (Vite React)
-pnpm dev:web
+pnpm --filter web run dev
 # Dashboard running at http://localhost:5173
 ```
+
+Start the backend API from the workspace root:
+
+```bash
+pnpm --filter api run wrangler dev
+# API running at http://localhost:8787
+```
+
+> Note: The API uses a same-origin `/api` proxy in development. If the API is not running, the dashboard will display connection errors instead of transaction data.
 
 ## 🧪 Testing
 
 Run frontend integration tests using Vitest and Mock Service Worker (MSW):
 
 ```bash
-pnpm --filter web exec vitest run
+pnpm --filter web test
 ```
 
 ## 📄 License
