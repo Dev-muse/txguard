@@ -1,4 +1,4 @@
-import { Transaction } from '../hooks/useTransactions';
+import type { Transaction } from '../hooks/useTransactions';
 
 interface Props {
   data: Transaction[] | undefined;
