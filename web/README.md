@@ -1,75 +1,44 @@
-# React + TypeScript + Vite
+# TxGuard Web Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+The TxGuard frontend is a React 19 dashboard built with Vite and TanStack Query. It provides a real-time interface for monitoring transactions, filtering by risk level and status, and managing flagged activity.
 
-Currently, two official plugins are available:
+For project overview, architecture, and setup instructions, see the [root README](../readme.md).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 🛠️ Tech Stack
 
-## React Compiler
+- **React 19** — UI framework
+- **Vite** — Build tool & dev server
+- **TanStack Query (v5)** — Data fetching & caching
+- **Tailwind CSS** — Styling
+- **Lucide Icons** — Icon library
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## 📁 Package Structure
 
 ```
+web/
+├── src/
+│   ├── components/       # Presentational UI components
+│   ├── hooks/            # Custom TanStack Query hooks
+│   ├── test/             # MSW & Vitest integration tests
+│   ├── App.tsx           # Root application component
+│   ├── main.tsx          # Application entry point
+│   └── index.css         # Global styles
+├── vite.config.ts        # Vite bundler configuration
+└── package.json          # Package dependencies & scripts
+```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+## 🚀 Development
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+```bash
+# Start the dev server
+pnpm dev:web
+```
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+The dashboard will be available at `http://localhost:5173`.
 
+## 🧪 Testing
+
+```bash
+# Run integration tests
+pnpm --filter web exec vitest run
 ```
