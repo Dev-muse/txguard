@@ -9,7 +9,7 @@ export interface Transaction {
   createdAt: string;
 }
 
-const API_BASE = 'http://localhost:8787/api';
+const API_BASE = '/api';
 
 export function useTransactions(filters: { riskLevel?: string; status?: string }) {
   const queryClient = useQueryClient();
@@ -26,6 +26,7 @@ export function useTransactions(filters: { riskLevel?: string; status?: string }
       const json = await res.json();
       return json.data;
     },
+    refetchInterval: 5000,
   });
 
   const updateStatus = useMutation({

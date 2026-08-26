@@ -17,8 +17,9 @@ export default function App() {
 
       <main className="max-w-6xl mx-auto space-y-4">
         <div className="flex items-center justify-between">
-          <label className="text-sm font-medium text-gray-400">Filter by Risk:</label>
+          <label htmlFor="risk-filter" className="text-sm font-medium text-gray-400">Filter by Risk:</label>
           <select
+            id="risk-filter"
             value={riskFilter}
             onChange={(e) => setRiskFilter(e.target.value)}
             className="bg-gray-900 border border-gray-800 rounded px-3 py-1.5 text-sm text-gray-200 focus:outline-none focus:ring-1 focus:ring-blue-500"
@@ -37,6 +38,8 @@ export default function App() {
           isError={isError}
           onSelect={(id) => console.log('Selected transaction:', id)}
           onUpdateStatus={(id, status) => updateStatus.mutate({ id, status })}
+          mutationError={updateStatus.error}
+          isMutating={updateStatus.isPending}
         />
       </main>
     </div>

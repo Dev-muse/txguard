@@ -6,11 +6,14 @@ interface Props {
   isError: boolean;
   onSelect: (id: string) => void;
   onUpdateStatus: (id: string, status: Transaction['status']) => void;
+  mutationError?: Error | null;
+  isMutating?: boolean;
 }
 
-export function TransactionFeed({ data, isLoading, isError, onSelect, onUpdateStatus }: Props) {
+export function TransactionFeed({ data, isLoading, isError, onSelect, onUpdateStatus, mutationError, isMutating }: Props) {
   if (isLoading) return <div className="p-4 text-gray-400">Loading transactions...</div>;
   if (isError) return <div className="p-4 text-red-400">Error connecting to edge pipeline.</div>;
+  if (mutationError) return <div className="p-4 text-red-400">Failed to update status: {mutationError.message}</div>;
   if (!data?.length) return <div className="p-4 text-gray-400">No transactions recorded.</div>;
 
   return (
@@ -50,9 +53,10 @@ export function TransactionFeed({ data, isLoading, isError, onSelect, onUpdateSt
                     e.stopPropagation();
                     onUpdateStatus(tx.id, 'blocked');
                   }}
-                  className="bg-red-600 hover:bg-red-700 text-white font-medium px-3 py-1 rounded text-xs transition-colors"
+                  disabled={isMutating}
+                  className="bg-red-600 hover:bg-red-700 text-white font-medium px-3 py-1 rounded text-xs transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                 >
-                  Block
+                  {isMutating ? 'Blocking...' : 'Block'}
                 </button>
               </td>
             </tr>
